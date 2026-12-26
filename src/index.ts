@@ -16,11 +16,17 @@ const app = new App({
 });
 
 (async () => {
-    app.event("member_joined_channel", async ({event, say}) => {
+    app.event("member_joined_channel", async ({event, say, client}) => {
         if (event.channel === process.env.CHANNEL_ID) {
-            await say(`HI <@${event.user}>,\nWelcome to my channeL!!!`)
+            const RESULT = await say(`HI <@${event.user}>,\nWelcome to my channeL!!!`);
+            app.client.reactions.add( {'channel': process.env.CHANNEL_ID, 'name': "fire", 'timestamp': RESULT.ts!} );
         }
     });
+
+    app.message(':wave:', async ({ message, say }) => {
+        await say(`:wave:`)
+    })
+    
     await app.start(process.env.PORT || 3000);
     app.logger.info("Your Slack bot is running! (Better go catch it)");
 })();
