@@ -4,4 +4,4 @@ My welcomer slack bot made for Hack Club: Advent day 4, following the guide at h
 
 ### Demo url:
 
-https://app.slack.com/client/E09V59WQY1E/C0D0C570R8R?s
+[https://app.slack.com/client/E09V59WQY1E/C0D0C570R8R?s](https://hackclub.enterprise.slack.com/archives/C0D0C570R8R)
